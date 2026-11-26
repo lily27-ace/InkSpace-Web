@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F3EA">
+  <title>Genres | InkSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="genres.css">
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="index.html" aria-label="InkSpace home">
+      <img class="brand-logo" src="Ink_logo.png" alt="InkSpace">
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="index.html">My Shelf</a>
+      <a class="nav-link" href="genres.html" aria-current="page">Genres</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">◐</button>
+    </div>
+  </header>
+
+  <main class="shell genres-main">
+    <section class="intro genres-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A map of your imagination</p>
+        <h1 id="page-title">Stories by genre</h1>
+        <p class="intro-copy">Find your way back to the worlds, ideas, and voices you return to.</p>
+      </div>
+      <button class="primary-button" type="button" id="add-genre-button"><span aria-hidden="true">+</span> New genre</button>
+    </section>
+
+    <section class="genre-highlights" aria-label="Genre highlights">
+      <div class="highlight-item"><span class="highlight-icon" aria-hidden="true">✦</span><div><span class="highlight-label">Your favorite genre</span><strong id="favorite-genre">Add a book to find your favorite</strong></div></div>
+      <div class="highlight-divider" aria-hidden="true"></div>
+      <div class="highlight-item"><span class="highlight-icon gold" aria-hidden="true">★</span><div><span class="highlight-label">Highest rated</span><strong id="rated-genre">Your next favorite is waiting</strong></div></div>
+    </section>
+
+    <section id="genre-overview" aria-labelledby="overview-title">
+      <div class="genre-toolbar">
+        <div><h2 id="overview-title">Browse your genres</h2><p id="genre-total">13 genres in your collection</p></div>
+        <div class="genre-controls">
+          <label class="genre-search"><span aria-hidden="true">⌕</span><input id="genre-search" type="search" placeholder="Find a genre" aria-label="Search genres"></label>
+          <label class="sort-control"><span>Sort</span><select id="genre-sort" aria-label="Sort genres"><option value="name">Name</option><option value="books">Most books</option><option value="recent">Recently added</option></select></label>
+        </div>
+      </div>
+      <div class="genre-grid" id="genre-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="genre-detail" aria-live="polite" hidden></section>
+    <p class="footer-note">Inkspace @ 2026</p>
+  </main>
+
+  <dialog id="genre-dialog" aria-labelledby="genre-dialog-title">
+    <div class="dialog-head">
+      <div><h2 id="genre-dialog-title">New genre</h2><p>Give this little corner its own character.</p></div>
+      <button class="close-button" type="button" data-close-genre-dialog aria-label="Close form">×</button>
+    </div>
+    <form class="genre-form" id="genre-form">
+      <input type="hidden" id="genre-id">
+      <label class="genre-field" for="custom-genre-name">Genre name<input id="custom-genre-name" maxlength="40" required placeholder="e.g. Nature writing"></label>
+      <div class="genre-form-row">
+        <label class="genre-field" for="custom-genre-emoji">Emoji<input id="custom-genre-emoji" maxlength="8" value="📚" placeholder="📚"></label>
+        <label class="genre-field" for="custom-genre-color">Accent color<input id="custom-genre-color" type="color" value="#65866a" aria-label="Genre accent color"></label>
+      </div>
+      <div class="form-actions"><button class="quiet-button" type="button" data-close-genre-dialog>Cancel</button><button class="primary-button" type="submit" id="save-genre-button">Save genre</button></div>
+    </form>
+  </dialog>
+  <script src="genres.js" defer></script>
+</body>
+</html>

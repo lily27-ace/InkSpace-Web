@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F3EA">
+  <title>InkSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="genres.css">
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="home.html" aria-label="InkSpace home">
+      <img class="brand-logo" src="Ink_logo.png" alt="InkSpace">
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="home.html">Home</a>
+      <a class="nav-link" href="index.html" aria-current="page">My Shelf</a>
+      <a class="nav-link" href="genres.html">Genres</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">◐</button>
+      <button class="primary-button" type="button" data-open-form><span aria-hidden="true">+</span> Add a book</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Your reading corner</p>
+        <h1 id="page-title">InkSpace</h1>
+        <p class="intro-copy">To All the books I've loved before and will soon love</p>
+      </div>
+      <button class="primary-button" type="button" data-open-form><span aria-hidden="true">+</span> Add a book</button>
+    </section>
+
+    <section class="stats" aria-label="Reading statistics">
+      <div class="stat"><div class="stat-label">On your shelf</div><div><span class="stat-value" id="stat-total">0</span><span class="stat-detail">books</span></div></div>
+      <div class="stat"><div class="stat-label">Finished this year</div><div><span class="stat-value" id="stat-finished">0</span><span class="stat-detail">books</span></div></div>
+      <div class="stat"><div class="stat-label">Pages read</div><div><span class="stat-value" id="stat-pages">0</span><span class="stat-detail">pages</span></div></div>
+      <div class="stat"><div class="stat-label">Average rating</div><div><span class="stat-value" id="stat-rating">—</span><span class="stat-detail" id="rating-denom">out of 5</span></div></div>
+    </section>
+
+    <section class="goal-row" aria-label="Yearly reading goal">
+      <div class="goal-copy"><strong id="goal-label">Your 2026 reading goal</strong><span id="goal-progress-text">0 of 24 books finished</span></div>
+      <div class="goal-meter" role="progressbar" aria-label="Yearly reading goal progress" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div class="goal-fill" id="goal-fill" style="width:0%"></div></div>
+      <label class="goal-setting" for="goal-input">Books per year <input id="goal-input" type="number" min="1" max="999" value="24" aria-label="Yearly book goal"></label>
+    </section>
+
+    <section aria-labelledby="library-title">
+      <div class="library-head">
+        <div><h2 id="library-title">Your shelf</h2><p class="shelf-count" id="shelf-count">0 books in your collection</p></div>
+      </div>
+      <div class="filters">
+        <div class="tabs" role="tablist" aria-label="Filter books by status">
+          <button class="tab" type="button" role="tab" aria-selected="true" data-status="all">All<span class="tab-count" data-count="all">0</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-status="want">Want to Read<span class="tab-count" data-count="want">0</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-status="reading">Reading<span class="tab-count" data-count="reading">0</span></button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-status="finished">Finished<span class="tab-count" data-count="finished">0</span></button>
+        </div>
+        <div class="filter-tools">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search title or author" aria-label="Search by title or author"></label>
+          <select class="genre-select" id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option></select>
+        </div>
+      </div>
+      <div class="book-grid" id="book-grid" aria-live="polite"></div>
+    </section>
+    <p class="footer-note">Inkspace @ 2026</p>
+  </main>
+
+  <dialog id="book-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <div><h2 id="dialog-title">Add a book</h2><p>Every story starts somewhere.</p></div>
+      <button class="close-button" type="button" data-close-dialog aria-label="Close form">×</button>
+    </div>
+    <form class="book-form" id="book-form">
+      <input id="book-id" type="hidden">
+      <div class="form-grid">
+        <div class="field full"><label for="title-input">Title *</label><input id="title-input" name="title" required maxlength="120" placeholder="The book's title"></div>
+        <div class="field"><label for="author-input">Author *</label><input id="author-input" name="author" required maxlength="80" placeholder="Author name"></div>
+        <div class="field"><label for="genre-input">Genre</label><input id="genre-input" name="genre" list="genre-options" maxlength="40" placeholder="Choose or enter a genre"><datalist id="genre-options"></datalist></div>
+        <div class="field"><label for="pages-input">Total pages *</label><input id="pages-input" name="totalPages" type="number" min="1" max="100000" required placeholder="320"></div>
+        <div class="field"><label for="status-input">Status</label><select id="status-input" name="status"><option value="want">Want to Read</option><option value="reading">Currently Reading</option><option value="finished">Finished</option></select></div>
+        <div class="field conditional full" id="pages-read-field" hidden><label for="pages-read-input">Pages read so far</label><input id="pages-read-input" name="pagesRead" type="number" min="0" placeholder="0"></div>
+        <div class="field conditional full" id="review-fields" hidden>
+          <div class="form-grid">
+            <div class="field"><label for="rating-input">Your rating</label><select id="rating-input" name="rating"><option value="">Not rated</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select></div>
+            <div class="field"><label for="notes-input">Notes / review</label><textarea id="notes-input" name="notes" maxlength="280" placeholder="A thought to remember…"></textarea></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions"><button class="quiet-button" type="button" data-close-dialog>Cancel</button><button class="primary-button" type="submit" id="save-book-button">Add to shelf</button></div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "my-reading-list-books-v1";
+      const SETTINGS_KEY = "my-reading-list-settings-v1";
+      const GENRES_KEY = "my-reading-list-genres-v1";
+      const DEFAULT_GENRES = ["Fiction", "Non-Fiction", "Fantasy", "Science Fiction", "Mystery & Thriller", "Romance", "Historical", "Biography & Memoir", "Self-Help", "Science", "Poetry", "Young Adult", "Other"];
+      const statuses = { want: "Want to Read", reading: "Currently Reading", finished: "Finished" };
+      const coverPalettes = [
+        ["#254f40", "#88a77f"], ["#6d4434", "#c18c5d"], ["#344c62", "#83a0a0"],
+        ["#724653", "#c18a7a"], ["#665d35", "#b7a663"], ["#414c38", "#9a9b70"]
+      ];
+      const grid = document.getElementById("book-grid");
+      const dialog = document.getElementById("book-dialog");
+      const form = document.getElementById("book-form");
+      const genreFilter = document.getElementById("genre-filter");
+      const searchInput = document.getElementById("search");
+      const goalInput = document.getElementById("goal-input");
+      let books = loadBooks();
+      let settings = loadSettings();
+      let customGenres = loadCustomGenres();
+      let activeStatus = "all";
+
+      function loadBooks() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed.filter(book => book && typeof book.title === "string" && typeof book.author === "string" && statuses[book.status]) : [];
+        } catch { return []; }
+      }
+      function loadSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+          return { goal: Number.isFinite(Number(saved.goal)) && Number(saved.goal) > 0 ? Number(saved.goal) : 24, theme: saved.theme === "dark" ? "dark" : "light" };
+        } catch { return { goal: 24, theme: "light" }; }
+      }
+      function loadCustomGenres() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(GENRES_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed.filter(item => item && typeof item.name === "string") : [];
+        } catch { return []; }
+      }
+      function persist() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      }
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+      }
+      function paletteFor(title) {
+        let hash = 0;
+        for (const char of title) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+        return coverPalettes[hash % coverPalettes.length];
+      }
+      function bookPages(book) {
+        return book.status === "finished" ? Number(book.totalPages) || 0 : Math.min(Number(book.pagesRead) || 0, Number(book.totalPages) || 0);
+      }
+      function render() {
+        document.documentElement.dataset.theme = settings.theme;
+        document.querySelector('meta[name="theme-color"]').content = settings.theme === "dark" ? "#0F1A14" : "#D5E2CF";
+        document.getElementById("theme-toggle").setAttribute("aria-label", `Switch to ${settings.theme === "dark" ? "light" : "dark"} mode`);
+        goalInput.value = settings.goal;
+        renderStats();
+        renderGenres();
+        renderTabs();
+        renderBooks();
+      }
+      function renderStats() {
+        const year = new Date().getFullYear();
+        const finished = books.filter(book => book.status === "finished");
+        const completedThisYear = finished.filter(book => book.finishedAt && new Date(book.finishedAt).getFullYear() === year).length;
+        const rated = finished.filter(book => Number(book.rating) >= 1 && Number(book.rating) <= 5);
+        const pages = books.reduce((sum, book) => sum + bookPages(book), 0);
+        document.getElementById("stat-total").textContent = books.length;
+        document.getElementById("stat-finished").textContent = completedThisYear;
+        document.getElementById("stat-pages").textContent = pages.toLocaleString();
+        document.getElementById("stat-rating").textContent = rated.length ? (rated.reduce((sum, book) => sum + Number(book.rating), 0) / rated.length).toFixed(1) : "—";
+        document.getElementById("rating-denom").textContent = rated.length ? `from ${rated.length} ${rated.length === 1 ? "rating" : "ratings"}` : "out of 5";
+        document.getElementById("goal-label").textContent = `Your ${year} reading goal`;
+        document.getElementById("goal-progress-text").textContent = `${completedThisYear} of ${settings.goal} books finished`;
+        const goalFill = Math.min(100, completedThisYear / settings.goal * 100);
+        document.getElementById("goal-fill").style.width = `${goalFill}%`;
+        const goalMeter = document.querySelector(".goal-meter");
+        goalMeter.setAttribute("aria-valuemax", settings.goal);
+        goalMeter.setAttribute("aria-valuenow", completedThisYear);
+        document.getElementById("shelf-count").textContent = `${books.length} ${books.length === 1 ? "book" : "books"} in your collection`;
+      }
+      function renderTabs() {
+        const counts = { all: books.length, want: 0, reading: 0, finished: 0 };
+        books.forEach(book => counts[book.status]++);
+        document.querySelectorAll(".tab").forEach(tab => {
+          const status = tab.dataset.status;
+          tab.setAttribute("aria-selected", String(activeStatus === status));
+          tab.querySelector(".tab-count").textContent = counts[status];
+        });
+      }
+      function renderGenres() {
+        const current = genreFilter.value;
+        const genres = [...new Set([...DEFAULT_GENRES, ...customGenres.map(item => item.name), ...books.map(book => book.genre.trim()).filter(Boolean)])].sort((a, b) => a.localeCompare(b));
+        genreFilter.innerHTML = '<option value="">All genres</option>' + genres.map(genre => `<option value="${escapeHTML(genre)}">${escapeHTML(genre)}</option>`).join("");
+        if (genres.includes(current)) genreFilter.value = current;
+        document.getElementById("genre-options").innerHTML = genres.map(genre => `<option value="${escapeHTML(genre)}"></option>`).join("");
+      }
+      function renderBooks() {
+        const query = searchInput.value.trim().toLocaleLowerCase();
+        const genre = genreFilter.value;
+        const visible = books.filter(book => {
+          const matchesStatus = activeStatus === "all" || book.status === activeStatus;
+          const matchesQuery = !query || `${book.title} ${book.author}`.toLocaleLowerCase().includes(query);
+          const matchesGenre = !genre || book.genre === genre;
+          return matchesStatus && matchesQuery && matchesGenre;
+        });
+        if (!visible.length) {
+          const filtered = books.length > 0 && (activeStatus !== "all" || query || genre);
+          grid.innerHTML = `<div class="empty-state"><div><div class="empty-art" aria-hidden="true"><span class="empty-book"></span><span class="empty-book"></span><span class="empty-book"></span></div><h3 class="empty-title">${filtered ? "No books found" : "Your shelf is empty."}</h3><p class="empty-copy">${filtered ? "Try a different search or filter." : "Add your first book and give it a home."}</p>${filtered ? "" : '<button class="primary-button" type="button" data-open-form><span aria-hidden="true">+</span> Add your first book</button>'}</div></div>`;
+          return;
+        }
+        grid.innerHTML = visible.map((book, index) => {
+          const [coverA, coverB] = paletteFor(book.title);
+          const total = Math.max(1, Number(book.totalPages) || 1);
+          const pagesRead = Math.min(Number(book.pagesRead) || 0, total);
+          const progress = Math.min(100, pagesRead / total * 100);
+          const statusClass = book.status === "reading" ? "reading" : book.status === "finished" ? "finished" : "";
+          const review = book.status === "finished" && (book.rating || book.notes) ? `<div class="review">${book.rating ? `<div class="stars" aria-label="Rated ${Number(book.rating)} out of 5">${"★".repeat(Number(book.rating))}${"☆".repeat(5 - Number(book.rating))}</div>` : ""}${book.notes ? `<p>${escapeHTML(book.notes)}</p>` : ""}</div>` : "";
+          const progressBlock = book.status === "reading" ? `<div class="read-progress"><div class="progress-label"><span><strong>${pagesRead.toLocaleString()}</strong> of ${total.toLocaleString()} pages</span><label>Read <input class="page-input" type="number" min="0" max="${total}" value="${pagesRead}" data-pages-id="${escapeHTML(book.id)}" aria-label="Pages read for ${escapeHTML(book.title)}"></label></div><div class="progress-track" role="progressbar" aria-label="Reading progress for ${escapeHTML(book.title)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${pagesRead}"><div class="progress-fill" style="width:${progress}%"></div></div></div>` : "";
+          return `<article class="book-card" style="animation-delay:${Math.min(index, 8) * 35}ms"><div class="book-cover" style="--cover-a:${coverA};--cover-b:${coverB}"><span class="cover-kicker">A story to keep</span><h3 class="cover-title">${escapeHTML(book.title)}</h3><p class="cover-author">${escapeHTML(book.author)}</p></div><div class="card-content"><div class="card-meta"><span class="genre-tag">${escapeHTML(book.genre || "Uncategorized")}</span><span class="status-badge ${statusClass}">${statuses[book.status]}</span></div>${progressBlock}${review}<div class="card-footer"><span class="page-total">${total.toLocaleString()} pages</span><div class="card-actions"><button class="text-action" type="button" data-edit-id="${escapeHTML(book.id)}">Edit</button><button class="text-action delete" type="button" data-delete-id="${escapeHTML(book.id)}">Delete</button></div></div></div></article>`;
+        }).join("");
+      }
+      function updateConditionalFields() {
+        const status = document.getElementById("status-input").value;
+        document.getElementById("pages-read-field").hidden = status !== "reading";
+        document.getElementById("review-fields").hidden = status !== "finished";
+      }
+      function openForm(book) {
+        form.reset();
+        document.getElementById("book-id").value = book?.id || "";
+        document.getElementById("title-input").value = book?.title || "";
+        document.getElementById("author-input").value = book?.author || "";
+        document.getElementById("genre-input").value = book?.genre || "";
+        document.getElementById("pages-input").value = book?.totalPages || "";
+        document.getElementById("status-input").value = book?.status || "want";
+        document.getElementById("pages-read-input").value = book?.pagesRead || "0";
+        document.getElementById("rating-input").value = book?.rating || "";
+        document.getElementById("notes-input").value = book?.notes || "";
+        document.getElementById("dialog-title").textContent = book ? "Edit book" : "Add a book";
+        document.getElementById("save-book-button").textContent = book ? "Save changes" : "Add to shelf";
+        updateConditionalFields();
+        dialog.showModal();
+      }
+
+      document.addEventListener("click", event => {
+        const openButton = event.target.closest("[data-open-form]");
+        if (openButton) { openForm(); return; }
+        if (event.target.closest("[data-close-dialog]")) { dialog.close(); return; }
+        const editButton = event.target.closest("[data-edit-id]");
+        if (editButton) { openForm(books.find(book => book.id === editButton.dataset.editId)); return; }
+        const deleteButton = event.target.closest("[data-delete-id]");
+        if (deleteButton) {
+          const book = books.find(item => item.id === deleteButton.dataset.deleteId);
+          if (book && window.confirm(`Remove “${book.title}” from your reading list?`)) {
+            books = books.filter(item => item.id !== book.id);
+            persist(); render();
+          }
+          return;
+        }
+        const tab = event.target.closest("[data-status]");
+        if (tab) { activeStatus = tab.dataset.status; renderTabs(); renderBooks(); }
+      });
+      dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+      document.getElementById("status-input").addEventListener("change", updateConditionalFields);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const id = document.getElementById("book-id").value;
+        const previous = books.find(book => book.id === id);
+        const status = document.getElementById("status-input").value;
+        const totalPages = Number(document.getElementById("pages-input").value);
+        const pagesRead = Math.min(totalPages, Math.max(0, Number(document.getElementById("pages-read-input").value) || 0));
+        const book = {
+          id: id || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`),
+          title: document.getElementById("title-input").value.trim(),
+          author: document.getElementById("author-input").value.trim(),
+          genre: document.getElementById("genre-input").value.trim(),
+          totalPages,
+          status,
+          pagesRead: status === "reading" ? pagesRead : (previous?.pagesRead || 0),
+          rating: status === "finished" ? Number(document.getElementById("rating-input").value) || null : null,
+          notes: status === "finished" ? document.getElementById("notes-input").value.trim() : "",
+          finishedAt: status === "finished" ? (previous?.status === "finished" ? previous.finishedAt : new Date().toISOString()) : null,
+          createdAt: previous?.createdAt || new Date().toISOString()
+        };
+        if (previous) books = books.map(item => item.id === id ? book : item);
+        else books.unshift(book);
+        persist(); render(); dialog.close();
+      });
+      grid.addEventListener("change", event => {
+        const input = event.target.closest("[data-pages-id]");
+        if (!input) return;
+        const book = books.find(item => item.id === input.dataset.pagesId);
+        if (!book) return;
+        book.pagesRead = Math.min(Number(book.totalPages), Math.max(0, Number(input.value) || 0));
+        persist(); render();
+      });
+      searchInput.addEventListener("input", renderBooks);
+      genreFilter.addEventListener("change", renderBooks);
+      goalInput.addEventListener("change", () => {
+        settings.goal = Math.min(999, Math.max(1, Number(goalInput.value) || 24));
+        persist(); renderStats(); goalInput.value = settings.goal;
+      });
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        settings.theme = settings.theme === "dark" ? "light" : "dark";
+        persist(); render();
+      });
+      window.addEventListener("storage", event => {
+        if (event.key === STORAGE_KEY) books = loadBooks();
+        if (event.key === SETTINGS_KEY) settings = loadSettings();
+        if (event.key === GENRES_KEY) customGenres = loadCustomGenres();
+        if ([STORAGE_KEY, SETTINGS_KEY, GENRES_KEY].includes(event.key)) render();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#D5E2CF">
+  <meta name="description" content="InkSpace is a personal home for the books you have loved and the stories still waiting for you.">
+  <title>InkSpace | A home for your reading life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body class="home-page">
+  <header class="shell topbar home-topbar">
+    <a class="brand" href="home.html" aria-label="InkSpace home">
+      <img class="brand-logo" src="Ink_logo.png" alt="InkSpace">
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="home.html" aria-current="page">Home</a>
+      <a class="nav-link" href="index.html">My Shelf</a>
+      <a class="nav-link" href="genres.html">Genres</a>
+    </nav>
+    <div class="home-top-actions">
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">◐</button>
+      <a class="quiet-button home-top-link" href="index.html">Visit my shelf <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-image" role="img" aria-label="A dreamy pink and sage scene with luminous butterflies"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span></span> A personal reading space</p>
+          <h1 id="home-title">To all the books<br>I've loved <em>before.</em></h1>
+          <p class="hero-intro">InkSpace is a little home for your reading life: the stories you’re in, the ones you carry sailing with you, and everything you brave to discover.</p>
+          <a class="hero-cta" href="index.html">Open my shelf <span aria-hidden="true">→</span></a>
+          <p class="hero-note">Your next favorite is already somewhere on the shelf.</p>
+        </div>
+
+        <aside class="hero-sidebar" aria-label="Explore InkSpace">
+          <p class="sidebar-kicker">Find your way in</p>
+          <a class="sidebar-link" href="index.html"><span class="sidebar-number">01</span><span><strong>My Shelf</strong><small>A home for the books I've <loved></loved>
+          </small></span><span class="sidebar-arrow" aria-hidden="true">↗</span></a>
+          <a class="sidebar-link" href="genres.html"><span class="sidebar-number">02</span><span><strong>Genres</strong><small>Wander by mood and story</small></span><span class="sidebar-arrow" aria-hidden="true">↗</span></a>
+          <div class="sidebar-quote"><span aria-hidden="true">“</span><p>A reader lives a thousand lives before she dies...</p><small>George R.R. Martin</small></div>
+        </aside>
+      </div>
+      <div class="hero-caption"><span>INKSPACE READING ROOM</span><span>Make a little room for wonder</span></div>
+    </section>
+
+    <section class="home-understory" aria-label="Explore your reading space">
+      <p class="understory-label">A place for every kind of reading</p>
+      <div class="understory-links">
+        <a href="index.html"><span>01</span><strong>Collection of Books</strong><i aria-hidden="true">↗</i></a>
+        <a href="genres.html"><span>02</span><strong>Emotions foretold</strong><i aria-hidden="true">↗</i></a>
+        <p>One reader, many worlds.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <a class="footer-brand" href="home.html" aria-label="InkSpace home"><img class="brand-logo footer-brand-logo" src="Ink_logo.png" alt="InkSpace"></a>
+    <span>Inkspace @ 2026</span>
+    <nav aria-label="Footer navigation"><a href="index.html">My Shelf</a><a href="genres.html">Genres</a></nav>
+  </footer>
+  <script src="home.js" defer></script>
+</body>
+</html>
+
+
